@@ -10,7 +10,7 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 try {
-  for (const fallback of [false, true]) {
+  for (const fallback of [true, false]) {
     const page = await browser.newPage({
       viewport: fallback
         ? { width: 390, height: 844 }
@@ -49,14 +49,41 @@ try {
     await page.click("#logo");
     await page.click("#go");
     await page.waitForSelector("#story");
+    // Sample the scene outside the text card after each camera move.
+    let previous;
+    for (const [step, button] of [
+      "",
+      "#next",
+      "#next",
+      "#next",
+      "#prev",
+      "#prev",
+      "#prev",
+    ].entries()) {
+      if (button) await page.click(button);
+      await page.waitForTimeout(step === 0 ? 2300 : 1550);
+      const { width, height } = page.viewportSize();
+      const frame = await page.screenshot({
+        clip: {
+          x: Math.floor(width * 0.55),
+          y: Math.floor(height * 0.15),
+          width: Math.floor(width * 0.42),
+          height: Math.floor(height * 0.17),
+        },
+      });
+      if (previous) assert.ok(!previous.equals(frame), "Scene stayed fixed");
+      previous = frame;
+      if (process.env.CAPTURE && step < 2)
+        await page.screenshot({ path: "../" + fallback + step + ".jpg" });
+    }
     await page.click("#next");
     await page.waitForURL("**/#/explore/lambda");
     await page.goBack();
-    await page.waitForURL("**/#/explore");
+    await page.waitForURL("**/#/explore/events");
     await page.goto(new URL("#/explore/aegis", url).href);
     await page.reload();
     await page.getByRole("heading", { name: "Aegis" }).waitFor();
-    if(!fallback) await page.waitForSelector("canvas");
+    if (!fallback) await page.waitForSelector("canvas");
     assert.equal(await page.isVisible("canvas"), !fallback);
     assert.deepEqual(errors, []);
     console.log(fallback ? "Mobile fallback passed" : "Desktop WebGL passed");

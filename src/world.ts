@@ -1,3 +1,4 @@
+import { stations } from "./Corridor";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 type Paint = number | T.Material;
@@ -258,11 +259,26 @@ export function buildWorld() {
       for (let i = 0; i < 5; i++)
         box(x - s * 1.01, h * 0.8 - i * 0.12, z, 0.03, 0.04, 1, gold);
     }
-  for (let j = 0; j < 3; j++) {
-    box(0, 0.22, -10 - j * 15, 4, 0.42, 4, gold);
-    box(0, 0.46, -10 - j * 15, 3.8, 0.2, 3.8, ink);
-    light(0, 2, -10 - j * 15, 16741156, 40);
-  }
+  stations.forEach(({ color, symbol }, i) => {
+    const z = -5 - i * 12;
+    const neon = glow(new T.Color(color).getHex());
+    box(0, 0.22, z, 4, 0.42, 4, neon);
+    box(0, 0.46, z, 3.8, 0.2, 3.8, ink);
+    light(0, 2, z, new T.Color(color).getHex(), 40);
+    for (const side of [-1, 1]) box(2.1 * side, 2.6, z, 0.08, 5.2, 0.08, neon);
+    box(0, 5.2, z, 4.28, 0.08, 0.08, neon);
+    const badge = texture(256, 256, (ctx) => {
+      ctx.fillStyle = "#091426";
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "bold 138px monospace";
+      ctx.fillStyle = color;
+      ctx.fillText(symbol, 128, 128);
+    });
+    mesh(new T.CircleGeometry(1, 64), badge, 0, 2.6, z);
+    mesh(new T.TorusGeometry(1, 0.035, 10, 64), neon, 0, 2.6, z + 0.01);
+  });
   return {
     room,
     chip,

@@ -1,3 +1,4 @@
+import { Corridor } from "./Corridor";
 import {
   Component,
   lazy,
@@ -112,6 +113,7 @@ function App() {
     <div
       className={[paused ? "still" : "", index >= 0 ? "tour" : ""].join(" ")}
     >
+      {index >= 0 && <Corridor page={index} />}
       <GraphicsBoundary>
         <Suspense fallback={null}>
           <Stage page={index} />

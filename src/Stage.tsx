@@ -17,7 +17,7 @@ function Journey({ page }: { page: number }) {
     const { paused } = useMotion.getState();
     const { room, chip, head, drops, fingers, packets } = world;
     const s = state.current,
-      dt = Math.min(delta, 0.05);
+      dt = Math.min(delta, 0.2);
     if (!paused) s.time += dt;
     s.progress = MathUtils.clamp(
       s.progress + (page >= 0 ? 1 : -1) * (paused ? 1 : dt * 0.83),
@@ -46,10 +46,10 @@ function Journey({ page }: { page: number }) {
       gl.render(room, camera);
     } else {
       s.distance +=
-        (page * 12 - s.distance) * (paused ? 1 : Math.min(1, dt * 4));
+        (page * 12 - s.distance) * (paused ? 1 : 1 - Math.exp(-dt * 4));
       packets.forEach((o, i) => (o.position.z = 7 - ((t * 8 + i * 7) % 64)));
       camera.position.set(0, 2.4, 5 - s.distance);
-      camera.lookAt(-1.6, 0, -6 - s.distance);
+      camera.lookAt(mobile ? 0 : -2.5, mobile ? 0 : 1.4, -6 - s.distance);
       gl.render(chip, camera);
     }
   }, 1);
