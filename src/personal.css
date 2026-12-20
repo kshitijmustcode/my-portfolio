@@ -28,7 +28,7 @@
 #cache:hover svg {
   transform: translateY(-4px);
 }
-.desk div,
+.desk > div,
 .toast {
   display: flex;
   align-items: center;
@@ -172,4 +172,137 @@ footer nav {
     59% 29%,
     59% 0
   );
+}
+body:has(.stage canvas) #cache svg,
+body:has(.stage canvas) .fallbackKeys {
+  display: none;
+}
+body:has(.stage canvas) #cache {
+  width: auto;
+  right: calc(5% + 292px);
+  bottom: 6%;
+  background: #081423db;
+  border-radius: 28px;
+  padding: 9px;
+}
+.objectHint {
+  position: fixed;
+  pointer-events: none;
+  z-index: 4;
+  background: #091529ed;
+  color: #ffcf92;
+  padding: 7px 12px;
+  border-radius: 12px;
+  font: 13px monospace;
+}
+.fallbackKeys {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.fallbackKeys button {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  width: 7%;
+  height: 10%;
+  border-radius: 15px;
+}
+.fallbackKeys button:hover {
+  box-shadow: 0 0 20px #ffbf6844 inset;
+}
+.fallbackKeys .hit-go {
+  left: 60%;
+  top: 43%;
+  width: 21%;
+  height: 22%;
+}
+.hit-terminal {
+  left: 65%;
+  top: 68%;
+}
+.hit-shake {
+  left: 53%;
+  top: 63%;
+}
+.hit-light {
+  left: 45%;
+  top: 40%;
+}
+.hit-water {
+  left: 37%;
+  top: 60%;
+}
+.hit-interrupt {
+  left: 84%;
+  top: 42%;
+}
+.hit-music {
+  left: 77%;
+  top: 39%;
+}
+.hit-weather {
+  left: 46%;
+  top: 20%;
+}
+.fallbackKeys {
+  width: max(100vw, 163.6364vh);
+  height: max(100vh, 61.1111vw);
+  left: 70%;
+  top: 50%;
+  transform: translate(-70%, -50%);
+  z-index: 0;
+}
+main,
+header,
+footer {
+  z-index: 1;
+}
+body {
+  overflow: hidden;
+}
+.shell {
+  width: min(92vw, 600px);
+  background: #050d17;
+  color: #bdecce;
+  font: 15px/1.65 monospace;
+  overflow-wrap: anywhere;
+}
+.shell [role="log"] {
+  margin: 20px 0;
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.shell input {
+  background: none;
+  color: white;
+  border: none;
+  outline: none;
+  font: inherit;
+  width: 90%;
+}
+.shell button {
+  float: right;
+}
+@media (max-width: 900px) {
+  .desk {
+    bottom: 10%;
+    right: 3%;
+  }
+  #cache,
+  body:has(.stage canvas) #cache {
+    left: 4%;
+    right: auto;
+    bottom: 18%;
+    width: auto;
+  }
+  #cache svg {
+    width: 65px;
+  }
+  .desk button {
+    font-size: 14px;
+  }
 }

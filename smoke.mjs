@@ -29,6 +29,13 @@ try {
     if (process.env.CAPTURE)
       await page.screenshot({ path: "../desk" + fallback + ".jpg" });
     assert.equal(await page.isVisible("#rain"), fallback);
+    await page.click("#terminal");
+    await page.fill(".shell input", "whoami");
+    await page.keyboard.press("Enter");
+    assert.match(await page.innerText(".shell"), /Kshitij Kumar/);
+    await page.keyboard.press("ArrowUp");
+    assert.equal(await page.inputValue(".shell input"), "whoami");
+    await page.keyboard.press("Escape");
     await page.click("#cache");
     assert.match(await page.innerText("#cache"), /purrs/);
     await page.click('[aria-label="Toggle weather"]');

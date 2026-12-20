@@ -16,3 +16,9 @@ Use Node 22 LTS and npm. Run `npm ci` followed by `npm run dev`. Run `npm test` 
 ## Deployment
 
 Vercel builds with Vite and serves `dist`. To check a deployment, run `TEST_URL=https://my-portfolio-inky-rho-24.vercel.app/ node smoke.mjs`.
+
+## Room interactions
+
+Click the keyboard or press the backtick key on the homepage to open the simulated terminal. Type `help` for commands. Tab completes commands, Up and Down recall history, and Escape closes the dialog. Commands only affect the portfolio and never invoke an operating system shell.
+
+The WebGL room uses raycasting against tagged meshes. Cache has a procedural walk, stretch and keyboard interruption cycle. Browsers without WebGL retain the illustrated pet, keyboard shortcut and desk controls. Sound starts only on interaction.

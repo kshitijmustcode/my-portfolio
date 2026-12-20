@@ -1,3 +1,4 @@
+import { Terminal } from "./Terminal";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useMotion } from "./motion";
@@ -70,10 +71,38 @@ export function Outside() {
     </article>
   );
 }
+function purr() {
+  const ctx = new AudioContext();
+  const tone = ctx.createOscillator(),
+    volume = ctx.createGain(),
+    pulse = ctx.createOscillator(),
+    depth = ctx.createGain();
+  tone.frequency.value = 88;
+  pulse.frequency.value = 24;
+  depth.gain.value = 0.018;
+  volume.gain.value = 0.023;
+  pulse.connect(depth).connect(volume.gain);
+  tone.connect(volume).connect(ctx.destination);
+  const now = ctx.currentTime;
+  volume.gain.linearRampToValueAtTime(0, now + 0.85);
+  depth.gain.linearRampToValueAtTime(0, now + 0.85);
+  tone.onended = () => void ctx.close();
+  pulse.start();
+  tone.start();
+  pulse.stop(now + 0.85);
+  tone.stop(now + 0.85);
+}
 function Cache() {
-  const [pets, pet] = useState(0);
+  const { pets, blocked } = useMotion();
   return (
-    <button id="cache" aria-label="Pet Cache" onClick={() => pet((p) => p + 1)}>
+    <button
+      id="cache"
+      aria-label="Pet Cache"
+      onClick={() => {
+        useMotion.setState({ pets: pets + 1 });
+        purr();
+      }}
+    >
       <svg viewBox="0 0 160 100" aria-hidden="true">
         <ellipse cx="82" cy="91" rx="73" ry="8" fill="#070c1e" />
         <g className="kitten" stroke="#512638" strokeWidth="3" fill="#ec944e">
@@ -105,13 +134,36 @@ function Cache() {
         </g>
       </svg>
       <span aria-live="polite">
-        {pets ? "♥ " + pets + " · Cache purrs" : "Pet Cache"}
+        {blocked
+          ? "Cat lock · typing paused"
+          : pets
+            ? "♥ " + pets + " · Cache purrs"
+            : "Pet Cache"}
       </span>
     </button>
   );
 }
 export function Desk() {
   const [message, set] = useState("");
+  useEffect(() => {
+    const resume = document.getElementById("resume");
+    let visits = 0;
+    function count() {
+      if (++visits === 3) set("I appreciate the thorough background check.");
+    }
+    resume?.addEventListener("click", count);
+    const late = new Date().getHours() < 5;
+    if (late) set("You should probably be sleeping. So should I.");
+    const timeout = setTimeout(
+      () =>
+        set((previous) => (previous.startsWith("You should") ? "" : previous)),
+      6000,
+    );
+    return () => {
+      clearTimeout(timeout);
+      resume?.removeEventListener("click", count);
+    };
+  }, []);
   const audio = useRef<AudioContext | null>(null);
   const { sun, clear } = useMotion();
   useEffect(
@@ -142,6 +194,46 @@ export function Desk() {
   return (
     <>
       <Cache />
+      <button
+        hidden
+        id="interrupt"
+        title="Interrupt Kshitij"
+        onClick={() => set("Do you mind? I’m trying to look productive.")}
+      />
+      <button
+        hidden
+        id="water"
+        title="Water the plant"
+        onClick={() => {
+          const { water } = useMotion.getState();
+          useMotion.setState({ water: Math.min(water + 1, 4) });
+          set(
+            water >= 4
+              ? "Enough water. I’m a plant, not a database pool."
+              : "Plant watered · +1 leaf of faith",
+          );
+        }}
+      />
+      <div className="fallbackKeys">
+        {[
+          ["go", "Monitor"],
+          ["terminal", "Keyboard"],
+          ["shake", "Shaker"],
+          ["light", "Lamp"],
+          ["water", "Plant"],
+          ["interrupt", "Developer"],
+          ["music", "Headphones"],
+          ["weather", "Window"],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            title={label}
+            className={"hit-" + id}
+            aria-label={label}
+            onClick={() => document.getElementById(id)?.click()}
+          />
+        ))}
+      </div>
       <div className="desk">
         {message && (
           <button className="toast" onClick={() => set("")}>
@@ -150,6 +242,7 @@ export function Desk() {
         )}
         <div>
           <button
+            id="shake"
             title="Protein shaker"
             aria-label="Shake protein"
             onClick={() => {
@@ -161,6 +254,7 @@ export function Desk() {
             🥤
           </button>
           <button
+            id="light"
             title="Desk lamp"
             aria-label="Desk lamp"
             aria-pressed={sun}
@@ -169,6 +263,7 @@ export function Desk() {
             💡
           </button>
           <button
+            id="weather"
             title="Window"
             aria-label="Toggle weather"
             aria-pressed={clear}
@@ -177,12 +272,14 @@ export function Desk() {
             {clear ? "☀️" : "🌧️"}
           </button>
           <button
+            id="music"
             title="Headphones"
             aria-label="Toggle ambient chord"
             onClick={music}
           >
             🎧
           </button>
+          <Terminal />
           <Link to="/outside">Bali ↗</Link>
         </div>
       </div>

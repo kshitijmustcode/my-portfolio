@@ -1,3 +1,4 @@
+import { makeCache } from "./Cache";
 import { stations } from "./Corridor";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -110,7 +111,7 @@ export function buildWorld() {
             }
       }
   });
-  box(0, 2, -6, 24, 12, 0.1, skyline);
+  box(0, 2, -6, 24, 12, 0.1, skyline).userData.action = "weather";
   for (let x = -8; x < 5; x += 3) box(x, 3, -2, 0.12, 12, 0.2, ink);
   box(0, 1, -2, 20, 0.16, 0.24, ink);
   box(5, 3, -2, 4, 10, 0.3, 3483194);
@@ -166,11 +167,20 @@ export function buildWorld() {
         x += w + 11;
       }
   });
+  function zone(action: string) {
+    const group = new T.Group();
+    group.userData.action = action;
+    room.add(group);
+    parent = group;
+    return group;
+  }
   for (let x of [1, 3.36]) {
+    zone(x === 1 ? "go" : "work");
     box(x, 1.6, 0, 0.15, 0.7, 0.16, ink);
     box(x, 2.37, 0, 2.32, 1.48, 0.13, ink, 0.055);
     box(x, 2.37, 0.07, 2.21, 1.35, 0.01, code);
   }
+  zone("terminal");
   box(1.52, 1.26, 1, 1.64, 0.07, 0.52, ink);
   for (let i = 0; i < 15; i++)
     for (let j = 0; j < 4; j++)
@@ -183,30 +193,37 @@ export function buildWorld() {
         0.095,
         j == 0 ? gold : blue,
       );
+  zone("light");
   bar([-0.9, 1.23, 0], [-1.14, 2.35, 0], 0.044, ink);
   bar([-1.14, 2.35, 0], [-0.49, 2.89, 0.25], 0.045, ink);
   mesh(new T.CylinderGeometry(0.12, 0.35, 0.36, 32), ink, -0.49, 2.76, 0.25);
   ball(-0.49, 2.56, 0.25, 0.26, 0.07, 0.26, gold);
+  zone("shake");
   bar([0.2, 1.24, 1], [0.2, 1.76, 1], 0.14, 0x319096);
   bar([0.2, 1.74, 1], [0.2, 1.83, 1], 0.155, ink);
   box(0.2, 1.85, 1, 0.15, 0.07, 0.12, gold, 0.02);
   bar([0.2, 1.48, 1], [0.2, 1.51, 1], 0.145, gold);
+  const plant = zone("water");
+  plant.position.y = 1.68;
   for (let i = 0; i < 14; i++)
     ball(
       -1.38 + rand() * 0.48,
-      1.75 + rand() * 0.43,
+      0.07 + rand() * 0.43,
       1,
       0.085,
       0.35,
       0.095,
       3174997,
     ).rotation.z = rand() * 2 - 1;
+  zone("water");
   bar([-1.15, 1.23, 1], [-1.15, 1.68, 1], 0.25, 11627076);
+  zone("interrupt");
   ball(2.52, 1.47, 1.89, 0.69, 0.99, 0.5, blue);
   ball(2.5, 2, 1.98, 0.68, 0.34, 0.52, 2505046);
   bar([2.42, 2, 1.75], [2.33, 2.55, 1.65], 0.24, skin);
   let head = put(new T.Group(), 2.24, 2.76, 1.67);
   parent = head;
+  head.userData.action = "interrupt";
   head.rotation.y = 0.76;
   ball(0, 0, 0, 0.48, 0.57, 0.5, skin);
   ball(0, 0.17, 0.06, 0.54, 0.55, 0.53, ink);
@@ -223,8 +240,9 @@ export function buildWorld() {
     );
   }
   for (let s of [-1, 1]) {
-    ball(s * 0.51, 0.02, 0, 0.11, 0.26, 0.22, 2303287);
-    ball(s * 0.6, 0.02, 0, 0.035, 0.17, 0.15, gold);
+    ball(s * 0.51, 0.02, 0, 0.11, 0.26, 0.22, 2303287).userData.action =
+      "music";
+    ball(s * 0.6, 0.02, 0, 0.035, 0.17, 0.15, gold).userData.action = "music";
   }
   parent = room;
   box(2.85, 1.05, 2.5, 1.48, 1.94, 0.34, 1645870, 0.16);
@@ -241,6 +259,8 @@ export function buildWorld() {
         ball(x - 0.1 + i * 0.066, 1.39, 0.956, 0.032, 0.044, 0.112, skin),
       );
   }
+  const cat = makeCache();
+  room.add(cat.root);
   parent = chip;
   chip.background = new T.Color(264215);
   chip.fog = new T.FogExp2(594729, 0.057);
@@ -335,6 +355,8 @@ export function buildWorld() {
     beach,
     waves,
     room,
+    cat,
+    plant,
     chip,
     head,
     drops,
