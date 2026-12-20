@@ -1,3 +1,4 @@
+import { Brands } from "./Brands";
 import { Link } from "react-router-dom";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
@@ -30,6 +31,7 @@ export function Work() {
       <h2>Selected work</h2>
       {projects.map((p, i) => (
         <Link key={p.slug} to={pathFor(i)}>
+          {p.highlights && <Brands />}
           {p.label} ↗<span>{p.summary}</span>
         </Link>
       ))}
@@ -58,6 +60,7 @@ export function Story({ index }: { index: number }) {
         0{index + 1} / 0{projects.length}{" "}
         {p.highlights ? "EXPERIENCE" : "PROJECT"}
       </small>
+      {p.highlights && <Brands />}
       <h2>{p.title}</h2>
       <p>{p.body}</p>
       {p.highlights?.map(([title, detail]) => (

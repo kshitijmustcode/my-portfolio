@@ -1,3 +1,4 @@
+import { playNightShift } from "./music";
 import { Terminal } from "./Terminal";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -164,32 +165,29 @@ export function Desk() {
       resume?.removeEventListener("click", count);
     };
   }, []);
-  const audio = useRef<AudioContext | null>(null);
+  const audio = useRef<null | (() => void)>(null);
+  const [playing, update] = useState(false);
   const { sun, clear } = useMotion();
   useEffect(
     () => () => {
-      audio.current?.close();
+      audio.current?.();
       useMotion.setState({ sun: false, clear: false, boost: false });
     },
     [],
   );
-  async function music() {
+  function music() {
     if (audio.current) {
-      await audio.current.close();
+      audio.current();
       audio.current = null;
+      update(false);
       set("");
       return;
     }
-    const ctx = (audio.current = new AudioContext());
-    for (const hz of [146.83, 220, 293.66, 369.99]) {
-      const osc = ctx.createOscillator(),
-        gain = ctx.createGain();
-      osc.frequency.value = hz;
-      gain.gain.value = 0.016;
-      osc.connect(gain).connect(ctx.destination);
-      osc.start();
-    }
-    set("Headphones on · ambient chord");
+    const ctx = new AudioContext();
+    void ctx.resume();
+    audio.current = playNightShift(ctx);
+    update(true);
+    set("♫ Night Shift · 78 BPM");
   }
   return (
     <>
@@ -274,13 +272,14 @@ export function Desk() {
           <button
             id="music"
             title="Headphones"
-            aria-label="Toggle ambient chord"
+            aria-label={playing ? "Stop Night Shift" : "Play Night Shift"}
+            aria-pressed={playing}
             onClick={music}
           >
             🎧
           </button>
           <Terminal />
-          <Link to="/outside">Bali ↗</Link>
+          <Link to="/outside">Off Duty ↗</Link>
         </div>
       </div>
     </>

@@ -41,6 +41,9 @@ try {
     await page.click('[aria-label="Toggle weather"]');
     assert.ok(!(await page.isVisible("#rain")));
     await page.click('[aria-label="Toggle weather"]');
+    await page.click("#music");
+    assert.equal(await page.getAttribute("#music", "aria-pressed"), "true");
+    await page.click("#music");
     await page.click(".desk a");
     await page.click(".choices button:last-child");
     assert.match(await page.innerText("#outside"), /Travel the world/);
@@ -67,6 +70,17 @@ try {
     await page.waitForSelector(".still", { state: "detached" });
     await page.click("#work");
     await page.waitForSelector("#list");
+    assert.deepEqual(
+      await page.locator(".brands img").evaluateAll(async (imgs) =>
+        Promise.all(
+          imgs.map(async (img) => {
+            await img.decode();
+            return img.naturalWidth;
+          }),
+        ),
+      ),
+      [200, 211],
+    );
     assert.equal(await page.locator("#list a[href*=explore]").count(), 3);
     assert.match(
       await page.innerText("#list"),

@@ -415,3 +415,17 @@ article a#prev {
 .intro {
   max-width: min(86vw, 22em);
 }
+.brands {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.brands img {
+  height: 45px;
+  width: auto;
+  border-radius: 7px;
+}
+#music[aria-pressed="true"] {
+  background: #215748;
+  border-radius: 50%;
+}
