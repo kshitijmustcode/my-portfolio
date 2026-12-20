@@ -40,7 +40,7 @@ export function Terminal() {
     input = useRef<HTMLInputElement>(null),
     log = useRef<HTMLDivElement>(null);
   const [lines, set] = useState<string[]>([
-    "Welcome to Kshitij’s desk. Type help or press Tab.",
+    "Welcome to Kshitij’s desk. Type help.",
   ]);
   const history = useRef<string[]>([]),
     index = useRef(0);
