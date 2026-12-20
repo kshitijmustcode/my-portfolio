@@ -384,3 +384,30 @@ body:has(.toast) .guide {
   background-size: contain;
   clip-path: none;
 }
+/* One shared portrait crop for the live room, its still and its targets. */
+@media (orientation: portrait) {
+  body:not(:has(.escape, .tour)):before,
+  #root > div:not(.escape, .tour) :is(.stage, .catPlane, .fallbackKeys, #rain) {
+    inset: auto;
+    width: 155vw;
+    height: 94.72222vw;
+    left: -49vw;
+    top: 60%;
+    transform: translateY(-50%);
+  }
+  body:not(:has(.escape, .tour)):before,
+  #root > div:not(.escape, .tour) :is(.stage, #rain) {
+    mask-image: linear-gradient(transparent, #000 23%, #000 80%, transparent);
+  }
+  body:not(:has(.escape, .tour)) {
+    background: linear-gradient(#071526, #0b2034 50%, #050d18 90%);
+  }
+}
+@media (orientation: portrait) {
+  body {
+    min-height: 100dvh;
+  }
+  body:not(:has(.escape, .tour)) {
+    background-color: #071526;
+  }
+}

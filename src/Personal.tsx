@@ -59,7 +59,7 @@ export function Outside() {
   const [tab, set] = useState(0);
   return (
     <article id="outside">
-      <small>BALI · AFTER HOURS</small>
+      <small>AFTER HOURS</small>
       <h2>Outside the IDE</h2>
       <p>Touching grass. Occasionally sand.</p>
       <div className="choices">

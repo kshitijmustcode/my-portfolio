@@ -14,21 +14,24 @@ const points: Record<string, number[]> = {
 export function layout(camera?: Camera, v?: Vector3, cat?: Vector3) {
   const root = document.getElementById("anchors");
   if (!root || !root.querySelector(".guide,.spot:not([hidden])")) return;
-  const w = Math.max(innerWidth, (innerHeight * 900) / 550),
-    h = (w * 550) / 900;
+  const frame = document
+    .querySelector(camera ? ".stage" : ".catPlane")
+    ?.getBoundingClientRect();
+  if (!frame) return;
+  const { width: w, height: h, left, top } = frame;
   const hero = document.querySelector("main")?.getBoundingClientRect();
   const bounds = document.querySelector(".deskCat")?.getBoundingClientRect();
   for (const [id, , px, py] of objects) {
-    let x = (innerWidth - w) * 0.49 + (w * px) / 100,
-      y = (innerHeight - h) * 0.5 + (h * py) / 100;
+    let x = left + (w * px) / 100,
+      y = top + (h * py) / 100;
     if (camera && v && cat) {
       if (id === "cache") {
         v.copy(cat);
         v.y += 0.19;
       } else v.fromArray(points[id]);
       v.project(camera);
-      x = ((1 + v.x) * innerWidth) / 2;
-      y = ((1 - v.y) * innerHeight) / 2;
+      x = left + ((1 + v.x) * w) / 2;
+      y = top + ((1 - v.y) * h) / 2;
     } else if (id === "cache" && bounds) {
       x = bounds.x + bounds.width * 0.5;
       y = bounds.y + bounds.height * 0.54;

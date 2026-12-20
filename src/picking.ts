@@ -20,9 +20,11 @@ export function enablePicking(room: Scene, camera: Camera) {
       (e.target as Element).closest("main,header,footer,button,a,.desk,dialog")
     )
       return;
+    const frame = document.querySelector(".stage")?.getBoundingClientRect();
+    if (!frame || e.clientY < frame.top || e.clientY > frame.bottom) return;
     point.set(
-      (e.clientX / window.innerWidth) * 2 - 1,
-      1 - (e.clientY / window.innerHeight) * 2,
+      ((e.clientX - frame.left) / frame.width) * 2 - 1,
+      1 - ((e.clientY - frame.top) / frame.height) * 2,
     );
     ray.setFromCamera(point, camera);
     let node: Object3D | null =
