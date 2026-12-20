@@ -348,3 +348,29 @@ body:not(:has(.stage canvas)) #cache {
     bottom: 18%;
   }
 }
+.desk .toast {
+  position: fixed;
+  right: 5%;
+  bottom: calc(5% + 106px);
+  margin: 0;
+  max-width: min(350px, 90vw);
+  border-radius: 15px;
+  line-height: 1.45;
+  gap: 14px;
+  text-align: left;
+  box-shadow: 0 6px 20px #0004;
+  border-color: #ffb35455;
+}
+.desk .toast b {
+  font-size: 18px;
+}
+body:has(.mapList) .toast,
+body:has(.toast) .guide {
+  display: none;
+}
+@media (max-width: 900px) {
+  .desk .toast {
+    bottom: calc(18% + 44px);
+    right: 5%;
+  }
+}

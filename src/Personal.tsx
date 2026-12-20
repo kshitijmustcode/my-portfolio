@@ -127,16 +127,13 @@ export function Desk() {
     resume?.addEventListener("click", count);
     const late = new Date().getHours() < 5;
     if (late) set("You should probably be sleeping. So should I.");
-    const timeout = setTimeout(
-      () =>
-        set((previous) => (previous.startsWith("You should") ? "" : previous)),
-      6000,
-    );
-    return () => {
-      clearTimeout(timeout);
-      resume?.removeEventListener("click", count);
-    };
+    return () => resume?.removeEventListener("click", count);
   }, []);
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => set(""), 5500);
+    return () => clearTimeout(timer);
+  }, [message]);
   const audio = useRef<null | (() => void)>(null);
   const [playing, update] = useState(false);
   const { sun, clear } = useMotion();
@@ -210,7 +207,8 @@ export function Desk() {
       <div className="desk">
         {message && (
           <button className="toast" onClick={() => set("")}>
-            {message} ×
+            <span role="status">{message}</span>
+            <b aria-hidden="true">×</b>
           </button>
         )}
         <div>

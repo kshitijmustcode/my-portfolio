@@ -115,12 +115,14 @@ function App() {
   const outside = pathname === "/outside";
   useEffect(() => {
     document.title =
-      (projects[index]?.title ??
-        (pathname === "/outside"
-          ? "Outside the IDE"
-          : pathname === "/work"
-            ? "Work"
-            : "Home")) + " · Kshitij Kumar";
+      pathname === "/"
+        ? "Kshitij Kumar · Software Engineer"
+        : (projects[index]?.title ??
+            (pathname === "/outside"
+              ? "Outside the IDE"
+              : pathname === "/work"
+                ? "Work"
+                : "Home")) + " · Kshitij Kumar";
   }, [pathname, index]);
   return (
     <div
