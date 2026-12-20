@@ -34,7 +34,11 @@ export function Home() {
           <rect x="3" y="4" width="18" height="13" rx="2" />
           <path d="M1 20h22" />
         </svg>
-        Best experienced on a laptop or desktop.
+        <span>
+          Best experienced
+          <br />
+          on a laptop or desktop.
+        </span>
       </p>
     </main>
   );
