@@ -21,6 +21,21 @@ export function Home() {
       <Link id="go" to="/explore">
         Explore my world ↗
       </Link>
+      <p className="desktop-tip">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M1 20h22" />
+        </svg>
+        Best experienced on a laptop or desktop.
+      </p>
     </main>
   );
 }
