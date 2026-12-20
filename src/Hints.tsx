@@ -66,7 +66,7 @@ export function Hints() {
         } else if (id === "cache")
           say("Excellent choice. Have you tried the headphones?");
         else if (id === "music")
-          say("Good taste. Try the keyboard before I sit on it.");
+          say("Good taste. Try the keyboard while I nap.");
         else say("");
       }
       save();

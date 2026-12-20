@@ -29,15 +29,9 @@ try {
       await p.screenshot({ path: "../welcome" + mobile + ".jpg" });
     const spot = p.locator("[data-spot=cache]");
     const pos = await spot.boundingBox();
-    await p.waitForFunction(
-      (start) =>
-        document.querySelector('[data-spot="cache"]').getBoundingClientRect()
-          .x >
-        start + 12,
-      pos.x,
-      { timeout: 20000 },
-    );
+    await p.waitForTimeout(1200);
     const moved = await spot.boundingBox();
+    assert.ok(Math.abs(pos.x - moved.x) < 3);
     await p.mouse.click(moved.x + 18, moved.y + 18);
     await p.waitForSelector(".spot.known", { state: "attached" });
     await p.click("#cache");

@@ -1,6 +1,5 @@
 import { useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useMotion } from "./motion";
 
 const commands = [
   "help",
@@ -77,8 +76,7 @@ export function Terminal() {
       help: commands.join(" · ") + " · resume",
       whoami: "Kshitij Kumar · India · Backend systems & AI infrastructure",
       skills: "Java · TypeScript · Python · AWS · Redis · PostgreSQL · ONNX",
-      deploy:
-        "Simulated deploy blocked. Cache is sitting on the approval button.",
+      deploy: "Simulated deploy blocked. Cache is asleep. Approval pending.",
       "npm run production": "On a Friday? Bold.",
       cat: "Cache has requested write access to the keyboard.",
       coffee: "404. Try shake instead.",
@@ -118,9 +116,7 @@ export function Terminal() {
         >
           ×
         </button>
-        <small>
-          kshitij@desk ~ {useMotion((s) => s.blocked) ? " · CAT LOCK" : ""}
-        </small>
+        <small>kshitij@desk ~</small>
         <div ref={log} role="log">
           {lines.map((line, i) => (
             <div key={i}>{line}</div>

@@ -44,28 +44,25 @@ function Journey({ page }: { page: number }) {
       return;
     }
     const store = useMotion.getState();
-    const blocked = world.cat.update(t, store.pets, paused) && page === -1;
-    if (blocked !== store.blocked) useMotion.setState({ blocked });
     world.plant.scale.y = 1 + store.water * 0.07;
     drops.visible = !clear;
     if (s.progress < 1) {
       head.rotation.x = -0.15 + 0.04 * Math.sin(t * 2);
       fingers.forEach(
         (o, i) =>
-          (o.position.y = blocked
-            ? 1.48
-            : 1.395 + 0.024 * Math.sin((boost ? 34 : 15) * t + i * 4)),
+          (o.position.y =
+            1.395 + 0.024 * Math.sin((boost ? 34 : 15) * t + i * 4)),
       );
       drops.position.y = -((t * 2) % 5);
       camera.position
         .set(
-          mobile ? 1.44 : paused ? 0 : pointer.x * 0.21,
+          mobile ? 0.12 : paused ? 0 : pointer.x * 0.21,
           mobile ? 4.6 : 3.25,
           mobile ? 8 : 7,
         )
         .lerp(destination, k);
       camera.lookAt(
-        position.set(mobile ? 1.44 : 0, mobile ? 3.06 : 2.1, 0).lerp(screen, k),
+        position.set(mobile ? 0.12 : 0, mobile ? 3.06 : 2.1, 0).lerp(screen, k),
       );
       gl.render(room, camera);
       if (page === -1) layout(camera, position, world.cat.root.position);

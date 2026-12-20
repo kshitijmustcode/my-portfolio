@@ -7,7 +7,6 @@ export const useMotion = create(() => ({
   boost: false,
   pets: 0,
   water: 0,
-  blocked: false,
 }));
 preference.addEventListener("change", ({ matches }) => {
   useMotion.setState({ paused: matches });

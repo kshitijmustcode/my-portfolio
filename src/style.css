@@ -188,7 +188,7 @@ body:before {
   position: fixed;
   inset: 0;
   z-index: -3;
-  background: url(./room.svg) 70% center/cover;
+  background: url(./room.svg) 49% center/cover;
 }
 @keyframes appear {
   from {
@@ -207,9 +207,9 @@ body:before {
   overflow: hidden;
   width: max(100vw, 163.6364vh);
   height: max(100vh, 61.1111vw);
-  left: 70%;
+  left: 49%;
   top: 50%;
-  transform: translate(-70%, -50%);
+  transform: translate(-49%, -50%);
   clip-path: polygon(
     0 0,
     32% 0,

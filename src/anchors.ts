@@ -19,12 +19,12 @@ export function layout(camera?: Camera, v?: Vector3, cat?: Vector3) {
   const hero = document.querySelector("main")?.getBoundingClientRect();
   const bounds = document.querySelector(".deskCat")?.getBoundingClientRect();
   for (const [id, , px, py] of objects) {
-    let x = (innerWidth - w) * 0.7 + (w * px) / 100,
+    let x = (innerWidth - w) * 0.49 + (w * px) / 100,
       y = (innerHeight - h) * 0.5 + (h * py) / 100;
     if (camera && v && cat) {
       if (id === "cache") {
         v.copy(cat);
-        v.y += 0.48;
+        v.y += 0.19;
       } else v.fromArray(points[id]);
       v.project(camera);
       x = ((1 + v.x) * innerWidth) / 2;

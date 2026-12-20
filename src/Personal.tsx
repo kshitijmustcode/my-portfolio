@@ -96,7 +96,7 @@ function purr() {
   tone.stop(now + 0.85);
 }
 function Cache() {
-  const { pets, blocked } = useMotion();
+  const { pets } = useMotion();
   return (
     <button
       id="cache"
@@ -107,11 +107,7 @@ function Cache() {
       }}
     >
       <span aria-live="polite">
-        {blocked
-          ? "Cat lock · typing paused"
-          : pets
-            ? "♥ " + pets + " · Cache purrs"
-            : "Pet Cache"}
+        {pets ? "♥ " + pets + " · Cache purrs" : "Pet Cache"}
       </span>
     </button>
   );

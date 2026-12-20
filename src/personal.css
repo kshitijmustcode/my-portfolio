@@ -250,9 +250,9 @@ body:has(.stage canvas) #cache {
 .fallbackKeys {
   width: max(100vw, 163.6364vh);
   height: max(100vh, 61.1111vw);
-  left: 70%;
+  left: 49%;
   top: 50%;
-  transform: translate(-70%, -50%);
+  transform: translate(-49%, -50%);
   z-index: 0;
 }
 main,
@@ -312,9 +312,9 @@ body {
   z-index: 1;
   width: max(100vw, 163.6364vh);
   height: max(100vh, 61.1111vw);
-  left: 70%;
+  left: 49%;
   top: 50%;
-  transform: translate(-70%, -50%);
+  transform: translate(-49%, -50%);
 }
 body:has(.stage canvas) .catPlane {
   display: none;
@@ -373,4 +373,14 @@ body:has(.toast) .guide {
     bottom: calc(18% + 44px);
     right: 5%;
   }
+}
+.deskCat {
+  left: 44.5%;
+  top: 66%;
+  width: 13.5%;
+  height: auto;
+  aspect-ratio: 336/216;
+  transform: translate(-50%, -50%);
+  background-size: contain;
+  clip-path: none;
 }
