@@ -1,0 +1,103 @@
+#experience {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: auto;
+  background: radial-gradient(ellipse at 8% 0%, #16314b, #071321 60%);
+  padding: 0 6vw 6vh;
+  color: #eff5ff;
+  line-height: 1.55;
+}
+.caseTop,
+.caseGrid {
+  max-width: 1120px;
+  margin: auto;
+}
+.caseTop {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 0;
+  border-bottom: 1px solid #ffffff24;
+  font-size: 14px;
+}
+.caseGrid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 7vw;
+  margin-top: 6vh;
+}
+.caseGrid h1 {
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.02;
+  margin: 12px 0;
+  letter-spacing: -0.055em;
+}
+.caseGrid h2 {
+  font-size: 25px;
+  margin: 0 0 20px;
+}
+.caseGrid p,
+.caseGrid time {
+  color: #bbcee1;
+}
+.caseGrid .brands {
+  margin: 0 0 28px;
+}
+.caseGrid details,
+.role {
+  border-top: 1px solid #ffffff24;
+  padding: 15px 0;
+}
+.caseGrid summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+.caseGrid summary::-webkit-details-marker {
+  display: none;
+}
+.caseGrid summary:after {
+  content: "+";
+  color: #ffbf70;
+}
+.caseGrid details[open] summary:after {
+  content: "−";
+}
+.caseGrid em,
+.caseGrid time {
+  font: 14px/1.5 Arial;
+  display: block;
+  margin-top: 4px;
+}
+.caseGrid em,
+.continue,
+.caseTop a:hover {
+  color: #ffbf70;
+}
+.continue {
+  display: inline-block;
+  margin: 22px 0;
+}
+body:has(#experience) :is(header, footer) {
+  display: none;
+}
+#story .caseLink {
+  display: block;
+  padding: 10px 0;
+  border-block: 1px solid #ffffff26;
+}
+@media (max-width: 760px) {
+  .caseGrid {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+  .caseGrid h1 {
+    font-size: 32px;
+  }
+  .caseGrid .brands {
+    margin-bottom: 12px;
+  }
+}

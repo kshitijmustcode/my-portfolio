@@ -6,20 +6,7 @@ export const projects = [
     summary:
       "Millions of webhook events daily · 98% lower Lambda execution costs across two services",
     body: "For our client BiteSpeed, I built systems for a CRM serving 5,000+ brands.",
-    highlights: [
-      [
-        "Event delivery",
-        "I led development of webhook services processing millions of events daily. Idempotency prevented duplicate processing, and retry queues isolated failures.",
-      ],
-      [
-        "98% lower execution costs",
-        "I isolated dependencies across two AWS Lambda services, bringing memory use down to 75–90 MB.",
-      ],
-      [
-        "2 TB less storage per month",
-        "I automated data retention to delete over 5 million records a day.",
-      ],
-    ],
+    highlights: true,
   },
   {
     slug: "aegis",

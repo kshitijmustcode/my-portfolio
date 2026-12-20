@@ -1,3 +1,4 @@
+import { Experience } from "./Experience";
 import { Desk, Outside, Bio } from "./Personal";
 import { Corridor } from "./Corridor";
 import {
@@ -115,14 +116,16 @@ function App() {
   const outside = pathname === "/outside";
   useEffect(() => {
     document.title =
-      pathname === "/"
-        ? "Kshitij Kumar · Software Engineer"
-        : (projects[index]?.title ??
-            (pathname === "/outside"
-              ? "Outside the IDE"
-              : pathname === "/work"
-                ? "Work"
-                : "Home")) + " · Kshitij Kumar";
+      pathname === "/experience/procedure"
+        ? "Procedure Technology · Kshitij Kumar"
+        : pathname === "/"
+          ? "Kshitij Kumar · Software Engineer"
+          : (projects[index]?.title ??
+              (pathname === "/outside"
+                ? "Outside the IDE"
+                : pathname === "/work"
+                  ? "Work"
+                  : "Home")) + " · Kshitij Kumar";
   }, [pathname, index]);
   return (
     <div
@@ -135,11 +138,13 @@ function App() {
       ].join(" ")}
     >
       {index >= 0 && <Corridor page={index} />}
-      <GraphicsBoundary>
-        <Suspense fallback={null}>
-          <Stage page={outside ? -2 : index} />
-        </Suspense>
-      </GraphicsBoundary>
+      {pathname !== "/experience/procedure" && (
+        <GraphicsBoundary>
+          <Suspense fallback={null}>
+            <Stage page={outside ? -2 : index} />
+          </Suspense>
+        </GraphicsBoundary>
+      )}
       <div className="shade" />
       <div id="rain" aria-hidden>
         {rain}
@@ -156,6 +161,7 @@ function App() {
           }
         />
         <Route path="/outside" element={<Outside />} />
+        <Route path="/experience/procedure" element={<Experience />} />
         <Route path="/work" element={<Work />} />
         <Route
           path="/explore/:slug?"

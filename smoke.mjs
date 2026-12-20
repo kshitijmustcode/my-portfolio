@@ -89,6 +89,15 @@ try {
     await page.click("#logo");
     await page.click("#go");
     await page.waitForSelector("#story");
+    await page.click(".caseLink");
+    assert.equal(await page.locator("#experience details").count(), 8);
+    await page
+      .getByText("AWS Lambda timeouts", { exact: false })
+      .first()
+      .click();
+    await page.waitForSelector("#experience details:nth-of-type(2)[open]");
+    await page.click(".caseTop a:first-child");
+    await page.waitForSelector("#story");
     // Sample the scene outside the text card after each camera move.
     let previous;
     for (const [step, button] of [

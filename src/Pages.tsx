@@ -82,14 +82,18 @@ export function Story({ index }: { index: number }) {
       {p.highlights && <Brands />}
       <h2>{p.title}</h2>
       <p>{p.body}</p>
-      {p.highlights?.map(([title, detail]) => (
-        <p key={title}>
-          <strong>{title}</strong>
-          <br />
-          {detail}
-        </p>
-      ))}
+      {p.highlights && (
+        <>
+          <p>Software Development Engineer II · Oct 2025 – Present</p>
+          <p>{p.summary}</p>
+        </>
+      )}
       <p>
+        {p.highlights && (
+          <Link className="caseLink" to="/experience/procedure">
+            Explore my engineering work ↗
+          </Link>
+        )}
         {p.demo && <a href={p.demo}>Try it ↗ </a>}
         {p.source && <a href={p.source}>View source ↗</a>}
       </p>
