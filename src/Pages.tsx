@@ -13,9 +13,9 @@ export function Home() {
         Kumar
       </h1>
       <div className="intro">
-        AI helps me write code.
+        I was supposed to build a portfolio.
         <br />
-        I’m the one who gets the 3 AM phone call.
+        Things got a little out of hand.
       </div>
       <Link id="go" to="/explore">
         Explore my world ↗

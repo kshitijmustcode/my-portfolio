@@ -36,7 +36,10 @@ try {
       await page.click("#close");
     }
     assert.equal(await page.locator("#motion").count(), 0);
-    assert.match(await page.innerText(".intro"), /3 AM phone call/);
+    assert.equal(
+      await page.innerText(".intro"),
+      "I was supposed to build a portfolio.\nThings got a little out of hand.",
+    );
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.waitForSelector(".still #rain", { state: "attached" });
     await page.emulateMedia({ reducedMotion: "no-preference" });
