@@ -1,3 +1,4 @@
+import { layout } from "./anchors";
 import { useEffect, useRef } from "react";
 import { useMotion } from "./motion";
 
@@ -37,6 +38,7 @@ export function DeskCat() {
           ((i % 10) * 100) / 9 + "% " + (Math.floor(i / 10) * 100) / 6 + "%";
         el.style.left = 57.5 + travel * 6.1 + "%";
         el.style.top = 67.7 + travel * 1.3 + "%";
+        layout();
         const blocked = t >= 10 && t < 15;
         if (useMotion.getState().blocked !== blocked)
           useMotion.setState({ blocked });

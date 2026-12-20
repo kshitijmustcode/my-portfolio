@@ -1,3 +1,4 @@
+import { layout } from "./anchors";
 import { enablePicking } from "./picking";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerspectiveCamera } from "@react-three/drei";
@@ -67,6 +68,7 @@ function Journey({ page }: { page: number }) {
         position.set(mobile ? 1.44 : 0, mobile ? 3.06 : 2.1, 0).lerp(screen, k),
       );
       gl.render(room, camera);
+      if (page === -1) layout(camera, position, world.cat.root.position);
     } else {
       s.distance +=
         (page * 12 - s.distance) * (paused ? 1 : 1 - Math.exp(-dt * 4));

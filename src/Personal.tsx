@@ -1,3 +1,4 @@
+import { Hints } from "./Hints";
 import { DeskCat } from "./DeskCat";
 import { playNightShift } from "./music";
 import { Terminal } from "./Terminal";
@@ -162,6 +163,7 @@ export function Desk() {
   }
   return (
     <>
+      <Hints />
       <Cache />
       <DeskCat />
       <button
@@ -187,6 +189,7 @@ export function Desk() {
       <div className="fallbackKeys">
         {[
           ["go", "Monitor"],
+          ["work", "Work"],
           ["terminal", "Keyboard"],
           ["shake", "Shaker"],
           ["light", "Lamp"],

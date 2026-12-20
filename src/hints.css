@@ -1,0 +1,155 @@
+.hit-work {
+  left: 94%;
+  top: 47%;
+}
+#hints,
+.mapList,
+.guide {
+  background: #071423f7;
+  border: 1px solid #ffb95866;
+  box-shadow: 0 8px 26px #0004;
+  color: #ffe6bd;
+}
+#hints {
+  position: fixed;
+  right: 5%;
+  bottom: calc(5% + 59px);
+  font: 13px monospace;
+  border-radius: 24px;
+  padding: 10px 14px;
+  z-index: 4;
+}
+#anchors {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  pointer-events: auto;
+  border-radius: 50%;
+  animation: none;
+}
+.spot:before,
+.spot:after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #ffcf83;
+  border-radius: 50%;
+  background: #2517049c;
+  box-shadow: 0 0 12px #ffac48;
+}
+.spot:after {
+  inset: 15px;
+  background: #ffca76;
+}
+.spot.known {
+  opacity: 0.58;
+}
+.spot:hover:after,
+.spot:focus-visible:after {
+  inset: 11px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spot:not(.known):before {
+    animation: ring 2.7s infinite;
+    animation-delay: inherit;
+  }
+}
+@keyframes ring {
+  50%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.guide {
+  position: absolute;
+  pointer-events: auto;
+  left: clamp(10px, calc(var(--catX, 60vw) - 112px), 100vw - 234px);
+  bottom: calc(100% - var(--catY, 60vh) + 46px);
+  width: 224px;
+  border-radius: 16px;
+  font: 14px/1.4 Arial;
+  padding: 12px;
+  text-align: left;
+}
+.guide:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: rotate(45deg);
+  background: #071423;
+  width: 12px;
+  height: 12px;
+}
+.mapList {
+  position: fixed;
+  bottom: calc(5% + 104px);
+  right: 5%;
+  padding: 16px;
+  border-radius: 18px;
+  z-index: 5;
+  max-height: 65vh;
+  overflow: auto;
+  font-size: 14px;
+}
+.mapList strong {
+  display: block;
+  padding-bottom: 8px;
+}
+.mapList button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 8px;
+  color: white;
+}
+.mapList button:hover {
+  background: #ffffff18;
+}
+@media (max-width: 900px) {
+  #hints {
+    bottom: 4%;
+    right: 3%;
+  }
+  .mapList {
+    bottom: 11%;
+    max-height: 64vh;
+    right: 3%;
+  }
+  .guide {
+    bottom: auto;
+    top: 11%;
+    left: auto;
+    right: 4%;
+    width: 175px;
+    font-size: 12px;
+  }
+  .guide:after {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .guide {
+    top: auto;
+    bottom: 24%;
+    left: 5%;
+    width: 90%;
+  }
+  .mapList {
+    width: 88%;
+    right: 6%;
+  }
+  .spot {
+    scale: 1;
+  }
+}

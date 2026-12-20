@@ -54,7 +54,7 @@ export function Terminal() {
         !e.ctrlKey
       ) {
         e.preventDefault();
-        ref.current?.showModal();
+        document.getElementById("terminal")?.click();
         input.current?.focus();
       }
     }
