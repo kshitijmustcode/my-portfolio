@@ -1,0 +1,175 @@
+#cache,
+.desk {
+  position: fixed;
+  bottom: 5%;
+  right: 5%;
+  font-size: 13px;
+}
+#cache {
+  right: 29%;
+  bottom: 4%;
+  width: 108px;
+  color: #ffcf92;
+}
+#cache svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.kitten {
+  transform-origin: bottom;
+  animation: nap 3s ease-in-out infinite;
+}
+@keyframes nap {
+  50% {
+    transform: scaleY(1.055);
+  }
+}
+#cache:hover svg {
+  transform: translateY(-4px);
+}
+.desk div,
+.toast {
+  display: flex;
+  align-items: center;
+  background: #081423ed;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  padding: 4px 10px;
+}
+.desk button,
+.desk a {
+  padding: 7px;
+  font-size: 17px;
+}
+.desk a {
+  font-size: 14px;
+  color: #ffca85;
+}
+.desk .toast {
+  font-size: 13px;
+  margin-bottom: 10px;
+  padding: 10px 16px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.choices button {
+  border-radius: 30px;
+  border: 1px solid #ffffff40;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.choices button[aria-pressed="true"] {
+  background: #ffb354;
+  color: #111;
+}
+#outside h2 {
+  margin: 12px 0;
+}
+#outside p[aria-live] {
+  min-height: 6em;
+}
+dialog {
+  max-height: 78vh;
+  overflow: auto;
+}
+.clear #rain,
+.escape #rain,
+.stage:has(canvas) ~ #rain {
+  display: none;
+}
+.sun .stage,
+.sun .shade {
+  filter: brightness(1.6) sepia(0.35);
+}
+.sun .shade {
+  background: linear-gradient(90deg, #061121a3, #ffad412f);
+}
+.still .kitten {
+  animation: none;
+}
+@media (max-width: 900px) {
+  .desk {
+    bottom: 12%;
+    right: 4%;
+  }
+  #cache {
+    bottom: 11%;
+    right: auto;
+    left: 6%;
+    width: 80px;
+  }
+}
+@media (max-height: 520px) {
+  #cache {
+    right: 40%;
+    left: auto;
+    bottom: 5%;
+    width: 70px;
+  }
+  .desk {
+    bottom: 5%;
+  }
+}
+.escape:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 70% 36%, #ffedaa 6%, transparent 6.2%),
+    linear-gradient(
+      #482c62,
+      #f47775 30%,
+      #ffba81 49%,
+      #40778c 49%,
+      #26506b 81%,
+      #c68573 81%
+    );
+}
+@media (max-width: 700px) {
+  #outside {
+    top: 56%;
+    max-height: 59vh;
+  }
+}
+footer {
+  pointer-events: none;
+}
+footer nav {
+  pointer-events: auto;
+}
+.desk,
+#cache {
+  z-index: 1;
+}
+.escape:before {
+  background: url(./bali.svg) 68% center/cover;
+}
+#root #rain {
+  clip-path: polygon(
+    0 0,
+    4% 0,
+    4% 53%,
+    0 53%,
+    0 0,
+    8% 0,
+    31% 0,
+    31% 52%,
+    8% 52%,
+    8% 0,
+    34% 0,
+    56% 0,
+    56% 30%,
+    34% 30%,
+    34% 0,
+    59% 0,
+    72% 0,
+    72% 29%,
+    59% 29%,
+    59% 0
+  );
+}

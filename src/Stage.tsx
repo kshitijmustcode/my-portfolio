@@ -14,7 +14,7 @@ function Journey({ page }: { page: number }) {
   const [destination] = useState(() => new Vector3(1, 2.37, 0.26));
   // Own the render loop so only one scene is drawn during the camera handoff.
   useFrame(({ gl, camera, size, pointer }, delta) => {
-    const { paused } = useMotion.getState();
+    const { paused, clear, boost } = useMotion.getState();
     const { room, chip, head, drops, fingers, packets } = world;
     const s = state.current,
       dt = Math.min(delta, 0.2);
@@ -27,10 +27,22 @@ function Journey({ page }: { page: number }) {
     const t = s.time,
       k = MathUtils.smoothstep(s.progress, 0, 1),
       mobile = size.width < size.height;
+    if (page === -2) {
+      camera.position.set(mobile ? 2.25 : 0, 2.1, 7);
+      camera.lookAt(mobile ? 2.25 : 0, mobile ? -0.25 : 1.6, 0);
+      world.waves.forEach(
+        (wave, i) => (wave.scale.x = 1 + 0.45 * Math.sin(i + t * 1.7)),
+      );
+      gl.render(world.beach, camera);
+      return;
+    }
+    drops.visible = !clear;
     if (s.progress < 1) {
       head.rotation.x = -0.15 + 0.04 * Math.sin(t * 2);
       fingers.forEach(
-        (o, i) => (o.position.y = 1.395 + 0.024 * Math.sin(15 * t + i * 4)),
+        (o, i) =>
+          (o.position.y =
+            1.395 + 0.024 * Math.sin((boost ? 34 : 15) * t + i * 4)),
       );
       drops.position.y = -((t * 2) % 5);
       camera.position

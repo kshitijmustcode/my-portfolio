@@ -1,3 +1,4 @@
+import { Desk, Outside, Bio } from "./Personal";
 import { Corridor } from "./Corridor";
 import {
   Component,
@@ -91,7 +92,7 @@ function Header() {
             kshitij.kumar.careers@gmail.com
           </a>
         ) : (
-          "I’m based in India. I use AI to draft code and brainstorm edge cases. I own the design, review the code and test what happens when things go wrong."
+          <Bio />
         )}
       </dialog>
     </>
@@ -109,20 +110,31 @@ function App() {
       )
     : -1;
   const { pathname } = useLocation();
-  const { paused } = useMotion();
+  const { paused, sun, clear } = useMotion();
+  const outside = pathname === "/outside";
   useEffect(() => {
     document.title =
-      (projects[index]?.title ?? (pathname === "/work" ? "Work" : "Home")) +
-      " · Kshitij Kumar";
+      (projects[index]?.title ??
+        (pathname === "/outside"
+          ? "Outside the IDE"
+          : pathname === "/work"
+            ? "Work"
+            : "Home")) + " · Kshitij Kumar";
   }, [pathname, index]);
   return (
     <div
-      className={[paused ? "still" : "", index >= 0 ? "tour" : ""].join(" ")}
+      className={[
+        outside ? "escape" : "",
+        clear ? "clear" : "",
+        sun ? "sun" : "",
+        paused ? "still" : "",
+        index >= 0 ? "tour" : "",
+      ].join(" ")}
     >
       {index >= 0 && <Corridor page={index} />}
       <GraphicsBoundary>
         <Suspense fallback={null}>
-          <Stage page={index} />
+          <Stage page={outside ? -2 : index} />
         </Suspense>
       </GraphicsBoundary>
       <div className="shade" />
@@ -131,7 +143,16 @@ function App() {
       </div>
       <Header />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={
+            <>
+              <Home />
+              <Desk />
+            </>
+          }
+        />
+        <Route path="/outside" element={<Outside />} />
         <Route path="/work" element={<Work />} />
         <Route
           path="/explore/:slug?"

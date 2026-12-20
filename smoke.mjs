@@ -26,6 +26,20 @@ try {
     await page.goto(url);
     await page.waitForSelector("#go");
     if (!fallback) await page.waitForSelector("canvas");
+    if (process.env.CAPTURE)
+      await page.screenshot({ path: "../desk" + fallback + ".jpg" });
+    assert.equal(await page.isVisible("#rain"), fallback);
+    await page.click("#cache");
+    assert.match(await page.innerText("#cache"), /purrs/);
+    await page.click('[aria-label="Toggle weather"]');
+    assert.ok(!(await page.isVisible("#rain")));
+    await page.click('[aria-label="Toggle weather"]');
+    await page.click(".desk a");
+    await page.click(".choices button:last-child");
+    assert.match(await page.innerText("#outside"), /Travel the world/);
+    if (process.env.CAPTURE)
+      await page.screenshot({ path: "../beach" + fallback + ".jpg" });
+    await page.click("#logo");
     for (const id of ["about", "contact"]) {
       await page.click("#" + id);
       assert.ok(await page.isVisible("dialog"));

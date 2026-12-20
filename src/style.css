@@ -199,21 +199,33 @@ body:before {
   background-image: url(./chip.svg);
   background-position: center;
 }
+/* Match the fallback image's 900:550 cover crop and window panes. */
 #rain {
   position: fixed;
-  inset: 0 21% 0 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: -2;
   overflow: hidden;
+  width: max(100vw, 163.6364vh);
+  height: max(100vh, 61.1111vw);
+  left: 70%;
+  top: 50%;
+  transform: translate(-70%, -50%);
   clip-path: polygon(
     0 0,
-    100% 0,
-    100% 30%,
-    49% 30%,
-    42% 43%,
-    34% 43%,
-    34% 60%,
-    0 60%
+    32% 0,
+    32% 45%,
+    0 45%,
+    0 0,
+    34% 0,
+    57% 0,
+    57% 30%,
+    34% 30%,
+    34% 0,
+    59% 0,
+    72% 0,
+    72% 29%,
+    59% 29%,
+    59% 0
   );
 }
 #rain i {
@@ -227,7 +239,7 @@ body:before {
     transform: translate(0, -6vh);
   }
   to {
-    transform: translate(-3vw, 70vh);
+    transform: translate(-3vw, max(70vh, 40vw));
   }
 }
 .tour #rain {
@@ -257,10 +269,6 @@ body:before {
   color: #b5c9db;
 }
 @media (max-width: 700px) {
-  #rain {
-    right: 0;
-    clip-path: inset(0 0 55%);
-  }
   footer nav {
     gap: 8px;
     font-size: 11px;

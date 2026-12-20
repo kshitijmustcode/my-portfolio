@@ -116,10 +116,10 @@ export function buildWorld() {
   box(5, 3, -2, 4, 10, 0.3, 3483194);
   let rain = new Float32Array(900 * 6);
   for (let i = 0; i < rain.length; i += 6) {
-    rain[i] = rain[i + 3] = rand() * 13 - 8;
+    rain[i] = rain[i + 3] = rand() * 10.8 - 8;
     rain[i + 1] = rand() * 10;
     rain[i + 4] = rain[i + 1] - 0.03 - rand() * 0.16;
-    rain[i + 2] = rain[i + 5] = -1.9;
+    rain[i + 2] = rain[i + 5] = -2.5;
   }
   let geo = new T.BufferGeometry();
   geo.setAttribute("position", new T.BufferAttribute(rain, 3));
@@ -129,7 +129,7 @@ export function buildWorld() {
       new T.LineBasicMaterial({
         color: 10152447,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.62,
       }),
     ),
     0,
@@ -187,8 +187,10 @@ export function buildWorld() {
   bar([-1.14, 2.35, 0], [-0.49, 2.89, 0.25], 0.045, ink);
   mesh(new T.CylinderGeometry(0.12, 0.35, 0.36, 32), ink, -0.49, 2.76, 0.25);
   ball(-0.49, 2.56, 0.25, 0.26, 0.07, 0.26, gold);
-  bar([0.2, 1.24, 1], [0.2, 1.62, 1], 0.16, ink);
-  ball(0.2, 1.63, 1, 0.145, 0.01, 0.145, 3282443);
+  bar([0.2, 1.24, 1], [0.2, 1.76, 1], 0.14, 0x319096);
+  bar([0.2, 1.74, 1], [0.2, 1.83, 1], 0.155, ink);
+  box(0.2, 1.85, 1, 0.15, 0.07, 0.12, gold, 0.02);
+  bar([0.2, 1.48, 1], [0.2, 1.51, 1], 0.145, gold);
   for (let i = 0; i < 14; i++)
     ball(
       -1.38 + rand() * 0.48,
@@ -279,7 +281,59 @@ export function buildWorld() {
     mesh(new T.CircleGeometry(1, 64), badge, 0, 2.6, z);
     mesh(new T.TorusGeometry(1, 0.035, 10, 64), neon, 0, 2.6, z + 0.01);
   });
+  const beach = new T.Scene();
+  parent = beach;
+  const sky = texture(1024, 1024, (ctx) => {
+    const g = ctx.createLinearGradient(0, 0, 0, 1024);
+    g.addColorStop(0, "#392557");
+    g.addColorStop(0.31, "#ec727f");
+    g.addColorStop(0.56, "#ffc383");
+    g.addColorStop(1, "#ff996b");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1024, 1024);
+  });
+  box(0, 2, -23, 90, 30, 0.1, sky);
+  ball(3.9, 3, -13, 1.45, 1.45, 0.6, glow(0xffedaa));
+  box(0, -0.12, -8, 65, 0.2, 30, glow(0x37607b));
+  const waves = [];
+  for (let i = 0; i < 190; i++) {
+    const z = -15 + rand() * 18,
+      x = (rand() - 0.5) * 17;
+    waves.push(
+      box(
+        x,
+        0.01,
+        z,
+        0.12 + rand() * 0.9,
+        0.015,
+        0.035,
+        glow(Math.abs(x - (7 - z) * 0.195) < 1.5 ? 0xffbd87 : 0x6897a0),
+      ),
+    );
+  }
+  ball(0, -0.48, 5, 12, 0.78, 4.5, glow(0xbe7771));
+  const dark = glow(0x201831);
+  for (const side of [-1, 1]) {
+    const x = side * 3.2;
+    bar([side * 4, -0.5, 1], [x, 3.85, 1], 0.12, dark);
+    for (let j = 0; j < 10; j++) {
+      const a = (j * Math.PI) / 5;
+      let last: Point = [x, 3.85, 1];
+      for (let n = 1; n <= 8; n++) {
+        const r = n * 0.26,
+          point: Point = [
+            x + Math.sin(a) * r,
+            3.85 + r * (1.1 - 0.12 * (j % 3)) - 0.65 * r * r,
+            1 + Math.cos(a) * r,
+          ];
+        bar(last, point, 0.025 + 0.089 * Math.sin(n * 0.38), dark);
+        last = point;
+      }
+    }
+  }
   return {
+    beach,
+    waves,
     room,
     chip,
     head,
@@ -287,7 +341,7 @@ export function buildWorld() {
     fingers,
     packets,
     dispose() {
-      for (const scene of [room, chip])
+      for (const scene of [room, chip, beach])
         scene.traverse((o) => {
           if (o instanceof T.Mesh || o instanceof T.LineSegments) {
             o.geometry.dispose();
