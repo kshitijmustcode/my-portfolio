@@ -1,3 +1,4 @@
+import { DeskCat } from "./DeskCat";
 import { playNightShift } from "./music";
 import { Terminal } from "./Terminal";
 import { useState, useRef, useEffect } from "react";
@@ -104,36 +105,6 @@ function Cache() {
         purr();
       }}
     >
-      <svg viewBox="0 0 160 100" aria-hidden="true">
-        <ellipse cx="82" cy="91" rx="73" ry="8" fill="#070c1e" />
-        <g className="kitten" stroke="#512638" strokeWidth="3" fill="#ec944e">
-          <ellipse cx="96" cy="63" rx="51" ry="28" />
-          <path
-            d="M136 58Q163 91 93 84"
-            fill="none"
-            stroke="#ffbb75"
-            strokeWidth="13"
-            strokeLinecap="round"
-          />
-          <ellipse cx="59" cy="84" rx="32" ry="8" fill="#ffe6bb" />
-          <path d="M16 57 L18 21 41 38 Q54 34 64 38 L85 22 84 57 Q92 83 50 84 Q8 83 16 57" />
-          <path
-            d="M25 37L35 44 25 48 M78 37L68 44 78 48"
-            fill="#e96f71"
-            stroke="none"
-          />
-          <path
-            d="M41 40l3 8m8-10v10m10-8-3 8 M99 37l-4 10m17-8-3 10"
-            stroke="#b55428"
-            strokeWidth="5"
-          />
-          <path
-            d="M28 61q6 7 12 0m20 0q6 7 12 0M47 68l4 3 4-3"
-            fill="none"
-            strokeLinecap="round"
-          />
-        </g>
-      </svg>
       <span aria-live="polite">
         {blocked
           ? "Cat lock · typing paused"
@@ -192,6 +163,7 @@ export function Desk() {
   return (
     <>
       <Cache />
+      <DeskCat />
       <button
         hidden
         id="interrupt"
