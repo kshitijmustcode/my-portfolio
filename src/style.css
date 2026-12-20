@@ -396,3 +396,16 @@ article a#prev {
     max-height: 54vh;
   }
 }
+#story strong {
+  color: #ffc47e;
+}
+#story p {
+  margin: 12px 0;
+}
+#story:has(strong) {
+  font-size: 15px;
+  line-height: 1.42;
+}
+#story:has(strong) h2 {
+  margin: 12px 0;
+}

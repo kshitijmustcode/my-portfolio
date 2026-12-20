@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 // CSS perspective keeps the same camera path available without GPU rendering.
 export const stations = [
   { color: "#ffad49", symbol: "01" },
-  { color: "#54e1ff", symbol: "λ" },
   { color: "#bf91ff", symbol: "◇" },
   { color: "#59ffba", symbol: "✓" },
 ];

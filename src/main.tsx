@@ -100,7 +100,13 @@ function Header() {
 function App() {
   const match = useMatch("/explore/:slug?");
   const index = match
-    ? projects.findIndex((p) => p.slug === (match.params.slug ?? "events"))
+    ? projects.findIndex(
+        (p) =>
+          p.slug ===
+          (match.params.slug === "lambda"
+            ? "events"
+            : (match.params.slug ?? "events")),
+      )
     : -1;
   const { pathname } = useLocation();
   const { paused, toggle } = useMotion();

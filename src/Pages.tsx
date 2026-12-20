@@ -54,10 +54,18 @@ export function Story({ index }: { index: number }) {
   return (
     <article ref={ref} id="story">
       <small>
-        0{index + 1} / 0{projects.length} {index < 2 ? "BITESPEED" : "PROJECT"}
+        0{index + 1} / 0{projects.length}{" "}
+        {p.highlights ? "EXPERIENCE" : "PROJECT"}
       </small>
       <h2>{p.title}</h2>
       <p>{p.body}</p>
+      {p.highlights?.map(([title, detail]) => (
+        <p key={title}>
+          <strong>{title}</strong>
+          <br />
+          {detail}
+        </p>
+      ))}
       <p>
         {p.demo && <a href={p.demo}>Try it ↗ </a>}
         {p.source && <a href={p.source}>View source ↗</a>}

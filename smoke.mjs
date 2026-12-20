@@ -46,6 +46,11 @@ try {
     await page.click("#motion");
     await page.click("#work");
     await page.waitForSelector("#list");
+    assert.equal(await page.locator("#list a[href*=explore]").count(), 3);
+    assert.match(
+      await page.innerText("#list"),
+      /Procedure Technology · Client: BiteSpeed/,
+    );
     await page.click("#logo");
     await page.click("#go");
     await page.waitForSelector("#story");
@@ -55,8 +60,7 @@ try {
       "",
       "#next",
       "#next",
-      "#next",
-      "#prev",
+
       "#prev",
       "#prev",
     ].entries()) {
@@ -77,7 +81,7 @@ try {
         await page.screenshot({ path: "../" + fallback + step + ".jpg" });
     }
     await page.click("#next");
-    await page.waitForURL("**/#/explore/lambda");
+    await page.waitForURL("**/#/explore/aegis");
     await page.goBack();
     await page.waitForURL("**/#/explore/events");
     await page.goto(new URL("#/explore/aegis", url).href);
