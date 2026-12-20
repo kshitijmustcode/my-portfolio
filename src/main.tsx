@@ -68,7 +68,7 @@ function Header() {
           </button>
           <a
             id="resume"
-            href="https://drive.google.com/file/d/115iTzrEdqNZIushX4ZtMwW3MB9iKY3Uh/view?usp=sharing"
+            href="https://drive.google.com/file/d/1n01sWp-Fzzkq02VAUqWLdQRBUkW_3wGu/view?usp=sharing"
             target="_blank"
             rel="noopener"
           >
