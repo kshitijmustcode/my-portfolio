@@ -109,7 +109,7 @@ function App() {
       )
     : -1;
   const { pathname } = useLocation();
-  const { paused, toggle } = useMotion();
+  const { paused } = useMotion();
   useEffect(() => {
     document.title =
       (projects[index]?.title ?? (pathname === "/work" ? "Work" : "Home")) +
@@ -146,9 +146,6 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <footer>
-        <button id="motion" onClick={toggle}>
-          {paused ? "▷ Resume motion" : "Ⅱ Pause motion"}
-        </button>
         <nav>
           <a href="https://github.com/kshitijmustcode">GitHub ↗</a>
           <a href="https://linkedin.com/in/kshitij2703">LinkedIn ↗</a>

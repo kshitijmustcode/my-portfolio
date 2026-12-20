@@ -14,7 +14,8 @@ export function Home() {
       </h1>
       <div className="intro">
         AI helps me write code.
-        <br />I ask, “What if it runs twice?”
+        <br />
+        I’m the one who gets the 3 AM phone call.
       </div>
       <Link id="go" to="/explore">
         Explore my world ↗

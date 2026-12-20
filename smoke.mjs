@@ -35,15 +35,12 @@ try {
       );
       await page.click("#close");
     }
-    await page.click("#motion");
-    assert.equal(
-      await page
-        .locator("#rain i")
-        .first()
-        .evaluate((e) => getComputedStyle(e).animationPlayState),
-      "paused",
-    );
-    await page.click("#motion");
+    assert.equal(await page.locator("#motion").count(), 0);
+    assert.match(await page.innerText(".intro"), /3 AM phone call/);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.waitForSelector(".still #rain", { state: "attached" });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.waitForSelector(".still", { state: "detached" });
     await page.click("#work");
     await page.waitForSelector("#list");
     assert.equal(await page.locator("#list a[href*=explore]").count(), 3);

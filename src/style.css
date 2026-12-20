@@ -236,11 +236,6 @@ body:before {
 .still #rain i {
   animation-play-state: paused;
 }
-#motion {
-  background: #061322da;
-  padding: 9px 12px;
-  border-radius: 24px;
-}
 #list {
   width: min(88vw, 660px);
 }
@@ -408,4 +403,7 @@ article a#prev {
 }
 #story:has(strong) h2 {
   margin: 12px 0;
+}
+.intro {
+  max-width: min(86vw, 22em);
 }
