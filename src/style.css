@@ -1,0 +1,301 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #071322;
+  color: #fff;
+  font:
+    16px Arial,
+    sans-serif;
+}
+.stage,
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+.shade {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #030911ee, #03102199 32%, transparent 61%),
+    linear-gradient(#02071588, transparent 23%, transparent 75%, #020611bf);
+}
+header,
+footer,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+header,
+footer {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  justify-content: space-between;
+  top: 6vh;
+}
+footer {
+  top: auto;
+  bottom: 5vh;
+  font: 12px monospace;
+  color: #ced7e2;
+}
+button,
+a {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: none;
+  text-decoration: none;
+  padding: 6px 0;
+}
+nav {
+  font-size: 14px;
+}
+button:hover,
+a:hover {
+  color: #ffb958;
+}
+#logo {
+  font: bold 26px Arial;
+  letter-spacing: -2px;
+}
+b,
+small {
+  color: #ffb558;
+}
+main {
+  position: absolute;
+  top: 49%;
+  left: 7%;
+  transform: translateY(-50%);
+  transition: opacity 0.3s;
+}
+h1 {
+  font-size: clamp(74px, 8.8vw, 155px);
+  line-height: 0.89;
+  letter-spacing: -0.077em;
+  margin: 24px 0 38px;
+}
+small {
+  font: 12px monospace;
+  letter-spacing: 2px;
+}
+#go {
+  background: #ffb354;
+  color: #15100e;
+  border-radius: 40px;
+  padding: 16px 23px;
+  font-weight: bold;
+}
+#go:hover {
+  background: #ffcf8d;
+}
+dialog,
+article {
+  background: #081322ef;
+  color: white;
+  border: 1px solid #ffffff29;
+  border-radius: 20px;
+  padding: 30px;
+  width: min(90vw, 500px);
+  line-height: 1.55;
+}
+dialog::backdrop {
+  background: #020615ac;
+}
+article {
+  position: absolute;
+  left: 6%;
+  top: 49%;
+  transform: translateY(-50%);
+  max-height: 68vh;
+  overflow: auto;
+}
+h2 {
+  line-height: 1.1;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+article a,
+dialog a {
+  color: #ffbe72;
+}
+#next {
+  float: right;
+}
+#close {
+  float: right;
+  font-size: 25px;
+}
+@media (max-width: 700px) {
+  main {
+    top: 19%;
+    transform: none;
+  }
+  h1 {
+    font-size: 15vw;
+    margin: 12px 0 20px;
+  }
+  nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  footer {
+    font-size: 10px;
+  }
+  .shade {
+    background: linear-gradient(130deg, #020917e0, transparent 63%, #02061777);
+  }
+  article {
+    padding: 20px;
+    left: 5%;
+    font-size: 14px;
+  }
+  #go {
+    font-size: 14px;
+    padding: 13px 17px;
+  }
+}
+.intro {
+  font-size: clamp(16px, 1.5vw, 23px);
+  line-height: 1.4;
+  margin: -12px 0 24px;
+  text-shadow: 0 1px 6px #000;
+}
+@media (max-width: 700px) {
+  main {
+    top: 14%;
+  }
+  .intro {
+    margin: 0 0 15px;
+  }
+}
+@media (max-height: 620px) {
+  h1 {
+    font-size: 12vh;
+    margin: 10px 0 18px;
+  }
+  .intro {
+    margin: 0 0 12px;
+  }
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: url(./room.svg) 70% center/cover;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+#root:has(.tour):before {
+  background-image: url(./chip.svg);
+  background-position: center;
+}
+#rain {
+  position: fixed;
+  inset: 0 21% 0 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 30%,
+    49% 30%,
+    42% 43%,
+    34% 43%,
+    34% 60%,
+    0 60%
+  );
+}
+#rain i {
+  position: absolute;
+  background: linear-gradient(transparent, #b8eaff);
+  width: 1px;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from {
+    transform: translate(0, -6vh);
+  }
+  to {
+    transform: translate(-3vw, 70vh);
+  }
+}
+.tour #rain {
+  display: none;
+}
+.still #rain i {
+  animation-play-state: paused;
+}
+#motion {
+  background: #061322da;
+  padding: 9px 12px;
+  border-radius: 24px;
+}
+#list {
+  width: min(88vw, 660px);
+}
+#list h2 {
+  margin: 8px 0 16px;
+}
+#list a {
+  display: block;
+  border-top: 1px solid #ffffff26;
+  padding: 12px 0;
+  color: white;
+}
+#list a:hover {
+  color: #ffb558;
+}
+#list span {
+  display: block;
+  font-size: 14px;
+  color: #b5c9db;
+}
+@media (max-width: 700px) {
+  #rain {
+    right: 0;
+    clip-path: inset(0 0 55%);
+  }
+  footer nav {
+    gap: 8px;
+    font-size: 11px;
+  }
+  #list a {
+    padding: 8px 0;
+  }
+}
+
+.stage {
+  pointer-events: none;
+}
+.stage canvas {
+  position: static;
+  z-index: auto;
+}
+#root:has(.tour):before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  z-index: -3;
+}
+nav a.active {
+  color: #ffb558;
+}
+article a#next,
+article a#prev {
+  color: white;
+}
+#go {
+  display: inline-block;
+}

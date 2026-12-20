@@ -1,0 +1,82 @@
+import { Canvas, useFrame } from "@react-three/fiber";
+import { PerspectiveCamera } from "@react-three/drei";
+import { useEffect, useState, useRef } from "react";
+import { Vector3, MathUtils } from "three";
+import { buildWorld } from "./world";
+import { useMotion } from "./motion";
+
+function Journey({ page }: { page: number }) {
+  const [world] = useState(buildWorld);
+  useEffect(() => () => world.dispose(), [world]);
+  const state = useRef({ time: 0, progress: 0, distance: 0 });
+  const [position] = useState(() => new Vector3());
+  const [screen] = useState(() => new Vector3(1, 2.37, 0));
+  const [destination] = useState(() => new Vector3(1, 2.37, 0.26));
+  // Own the render loop so only one scene is drawn during the camera handoff.
+  useFrame(({ gl, camera, size, pointer }, delta) => {
+    const { paused } = useMotion.getState();
+    const { room, chip, head, drops, fingers, packets } = world;
+    const s = state.current,
+      dt = Math.min(delta, 0.05);
+    if (!paused) s.time += dt;
+    s.progress = MathUtils.clamp(
+      s.progress + (page >= 0 ? 1 : -1) * (paused ? 1 : dt * 0.83),
+      0,
+      1,
+    );
+    const t = s.time,
+      k = MathUtils.smoothstep(s.progress, 0, 1),
+      mobile = size.width < size.height;
+    if (s.progress < 1) {
+      head.rotation.x = -0.15 + 0.04 * Math.sin(t * 2);
+      fingers.forEach(
+        (o, i) => (o.position.y = 1.395 + 0.024 * Math.sin(15 * t + i * 4)),
+      );
+      drops.position.y = -((t * 2) % 5);
+      camera.position
+        .set(
+          mobile ? 1.44 : paused ? 0 : pointer.x * 0.21,
+          mobile ? 4.6 : 3.25,
+          mobile ? 8 : 7,
+        )
+        .lerp(destination, k);
+      camera.lookAt(
+        position.set(mobile ? 1.44 : 0, mobile ? 3.06 : 2.1, 0).lerp(screen, k),
+      );
+      gl.render(room, camera);
+    } else {
+      s.distance +=
+        (page * 12 - s.distance) * (paused ? 1 : Math.min(1, dt * 4));
+      packets.forEach((o, i) => (o.position.z = 7 - ((t * 8 + i * 7) % 64)));
+      camera.position.set(0, 2.4, 5 - s.distance);
+      camera.lookAt(-1.6, 0, -6 - s.distance);
+      gl.render(chip, camera);
+    }
+  }, 1);
+  return <PerspectiveCamera makeDefault fov={45} near={0.1} far={90} />;
+}
+export default function Stage({ page }: { page: number }) {
+  const [available, setAvailable] = useState(() =>
+    Boolean(document.createElement("canvas").getContext("webgl2")),
+  );
+  if (!available) return null;
+  return (
+    <div className="stage" aria-hidden>
+      <Canvas
+        flat
+        dpr={[1, 1.6]}
+        eventSource={document.body}
+        eventPrefix="client"
+        onCreated={({ gl }) =>
+          gl.domElement.addEventListener(
+            "webglcontextlost",
+            () => setAvailable(false),
+            { once: true },
+          )
+        }
+      >
+        <Journey page={page} />
+      </Canvas>
+    </div>
+  );
+}

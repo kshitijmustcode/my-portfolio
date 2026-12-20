@@ -1,0 +1,73 @@
+import { Link } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { projects, pathFor } from "./projects";
+import { useMotion } from "./motion";
+export function Home() {
+  return (
+    <main>
+      <small>● &nbsp; INDIA</small>
+      <h1>
+        Kshitij
+        <br />
+        Kumar
+      </h1>
+      <div className="intro">
+        AI helps me write code.
+        <br />I ask, “What if it runs twice?”
+      </div>
+      <Link id="go" to="/explore">
+        Explore my world ↗
+      </Link>
+    </main>
+  );
+}
+export function Work() {
+  return (
+    <article id="list">
+      <small>EXPERIENCE & PROJECTS</small>
+      <h2>Selected work</h2>
+      {projects.map((p, i) => (
+        <Link key={p.slug} to={pathFor(i)}>
+          {p.label} ↗<span>{p.summary}</span>
+        </Link>
+      ))}
+      <Link to="/">← Home</Link>
+    </article>
+  );
+}
+export function Story({ index }: { index: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const paused = useMotion((s) => s.paused);
+  useLayoutEffect(() => {
+    if (paused) return;
+    const animation = gsap.from(ref.current, {
+      opacity: 0,
+      x: -22,
+      duration: 0.45,
+    });
+    return () => {
+      animation.revert();
+    };
+  }, [index, paused]);
+  const p = projects[index];
+  return (
+    <article ref={ref} id="story">
+      <small>
+        0{index + 1} / 0{projects.length} {index < 2 ? "BITESPEED" : "PROJECT"}
+      </small>
+      <h2>{p.title}</h2>
+      <p>{p.body}</p>
+      <p>
+        {p.demo && <a href={p.demo}>Try it ↗ </a>}
+        {p.source && <a href={p.source}>View source ↗</a>}
+      </p>
+      <Link id="prev" to={pathFor(index - 1)}>
+        ← Back
+      </Link>
+      <Link id="next" to={pathFor(index + 1)}>
+        {index === projects.length - 1 ? "Return home ↗" : "Next →"}
+      </Link>
+    </article>
+  );
+}
